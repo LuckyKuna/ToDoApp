@@ -1,0 +1,314 @@
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --border: #dadada;
+  --unactive: #eeeeee;
+  --muted: #9d9d9d;
+  --highlight: #fff3b0;
+  --accent: #88c2ff;
+  --green: #94fd6e;
+  --red: #ff4d36;
+  --light-green: #efffe9;
+  --light-pink: #ffc1b9;
+  --dark-green: #75c956;
+  // var(--card)
+}
+
+* {
+  box-sizing: border-box;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 20px;
+  color: #111;
+
+}
+
+.todo-app {
+  max-width: 640px;
+  margin: 12px auto;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+
+  h1 {
+    text-align: center;
+    margin: 0 0 18px;
+    font-size: 28px;
+    letter-spacing: 0.2px;
+  }
+
+  .task-form {
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    textarea {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 14px;
+      background: var(--card);
+      resize: none;
+      height: 32px;
+    }
+
+    .add-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 5px;
+      background: var(--green);
+      cursor: pointer;
+      transition: background 0.25s;
+
+      &:hover {
+        background: var(--dark-green);
+      }
+    }
+
+    .error {
+      color: #c0392b;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 16px 0;
+
+    input[type="text"] {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+
+      button {
+        padding: 8px 25px;
+        border: 1px solid var(--border);
+        background: var(--card); 
+        flex-grow: 1;
+        cursor: pointer;
+        transition: background 0.25s;
+
+        &:nth-child(1) {
+          border-radius: 5px 0 0 5px;
+        }
+        &:nth-child(2) {
+          border-width: 1px 0;
+        }
+        &:nth-child(3) {
+          border-radius: 0 5px 5px 0;
+        }
+
+        &.active {
+          background: var(--accent);
+          border-color: var(--accent);
+        }
+        &:hover:not(.active){
+          background: var(--accent);
+          border-color: var(--accent)
+      }
+      }
+    }
+  }
+
+  .empty {
+    padding: 12px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .task-list {
+    margin-top: 8px;
+
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #ececec;
+      background: var(--card);
+      margin-bottom: 10px;
+      transition: background 0.25s;
+
+      &.completed {
+        background: var(--light-green);
+        border-color: #cfe8d3;
+      }
+
+      .task-text {
+        flex: 1;
+        min-width: 0;
+
+        .title {
+          font-weight: 700;
+          margin-bottom: 6px;
+          word-break: break-word;
+        }
+
+        .desc {
+          color: #444;
+          font-size: 14px;
+          word-break: break-word;
+        }
+
+        .highlight {
+          background: var(--highlight); 
+          padding: 0 3px;
+          border-radius: 3px;
+        }
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-left: 8px;
+
+        button {
+          padding: 6px 10px;
+          border-radius: 5px;
+          border: none;
+          cursor: pointer;
+          font-weight: 700;
+          font-size: 14px;
+          transition: all 0.14s ease;
+          min-width: 38px;
+          height: 38px;
+          background: var(--unactive);
+          color: var(--muted);
+          box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02) inset;
+
+          &:hover {
+            transform: translateY(-1px);
+          }
+
+          &.toggle:hover {
+            background: var(--green);
+            // color: white;
+          }
+
+          &.delete:hover {
+            background: var(--red);
+            // color: white;
+          }
+
+          &.toggle.active {
+            background: var(--green);
+            // color: white;
+          }
+        }
+      }
+    }
+  }
+
+  .bottom-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    .undo-btn {
+      padding: 10px 16px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      background: var(--light-pink);
+      transition: background 0.25s;
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      &:hover{
+        background: var(--red);
+      }
+    }
+
+    .history-tab  {
+      padding: 10px 16px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      background: var(--light-green);
+      transition: background 0.25s;
+
+      &:hover{
+        background: var(--green);
+      }
+    }
+  }
+
+  .history-log {
+    margin-top: 12px;
+    max-height: 200px;
+    overflow: auto;
+    border-radius: 5px;
+    border: 1px solid #ececec;
+    padding: 10px;
+    background: var(--card); 
+    list-style: none;
+
+    li {
+      padding: 6px 4px;
+      font-size: 14px;
+      color: #222;
+      border-bottom: 1px dashed #eee;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  @media (max-width: 520px) {
+    .task-form .row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .actions button {
+      min-width: 34px;
+      height: 36px;
+      padding: 6px 8px;
+    }
+
+    .controls {
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .bottom-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+  }
+}
